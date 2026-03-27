@@ -24,7 +24,7 @@ endif (CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
 ExternalProject_Add(ceres_src
   GIT_REPOSITORY https://github.com/ceres-solver/ceres-solver.git
   GIT_TAG ${VERSION}
-  UPDATE_COMMAND ""
+  UPDATE_COMMAND sh -c "sed -i 's|tbb/tbb_stddef\\.h|oneapi/tbb/version.h|g' <SOURCE_DIR>/cmake/FindTBB.cmake"
   CONFIGURE_COMMAND cmake
     -DGFLAGS=ON
     -DGFLAGS_LIBRARY_DIR_HINTS=${gflags_catkin_LIBRARIES}
